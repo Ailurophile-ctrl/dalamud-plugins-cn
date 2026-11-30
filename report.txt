@@ -2,7 +2,7 @@
 
 === 已收录
 AutoDuty                   0.0.0.401  <-  https://puni.sh/api/repository/erdelf
-BOCCHI                     4.4.0.2  <-  https://raw.githubusercontent.com/OhKannaDuh/plugins/refs/heads/master/manifest.json
+BOCCHI                     4.4.0.3  <-  https://raw.githubusercontent.com/OhKannaDuh/plugins/refs/heads/master/manifest.json
 BossMod                    7.5.8.5  <-  https://puni.sh/api/repository/veyn
 DailyRoutines              2.2.9.0  <-  https://raw.githubusercontent.com/AtmoOmen/DalamudPlugins/main/pluginmaster.json
 GatherBuddyReborn          7.5.8.401  <-  https://raw.githubusercontent.com/AtmoOmen/DalamudPlugins/main/pluginmaster.json
