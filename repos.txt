@@ -10,7 +10,7 @@
 https://puni.sh/api/repository/veyn
 https://puni.sh/api/repository/erdelf
 https://puni.sh/api/repository/knightmore
-https://gh.atmoomen.top/raw.githubusercontent.com/AtmoOmen/DalamudPlugins/main/pluginmaster.json
+https://raw.githubusercontent.com/AtmoOmen/DalamudPlugins/main/pluginmaster.json
 https://raw.githubusercontent.com/OLDBAI213/OLDBAI/Main-Branch/pluginmaster.json
 https://raw.githubusercontent.com/FFXIV-CombatReborn/CombatRebornRepo/main/pluginmaster.json
 https://raw.githubusercontent.com/OhKannaDuh/plugins/refs/heads/master/manifest.json

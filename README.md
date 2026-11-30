@@ -18,6 +18,29 @@
 
 **所以最终要保留四个源**：官方 + `love.puni.sh/ment.json` + `plogon.meowrs.com/cn` + 本仓库。
 
+## 上游源与分工
+
+被整合的 8 个源，谁负责哪几个插件（`拉到` 是该源返回的总条数，`收录` 是真正进了 `pluginmaster.json` 的）：
+
+| 源 | 地址 | 拉到 | 收录 |
+|---|---|---|---|
+| puni.sh / veyn | `https://puni.sh/api/repository/veyn` | 6 | BossMod、vnavmesh、visland、vfallguy |
+| puni.sh / erdelf | `https://puni.sh/api/repository/erdelf` | 2 | AutoDuty |
+| puni.sh / knightmore | `https://puni.sh/api/repository/knightmore` | 4 | MappingTheRealm |
+| AtmoOmen 国服 | `raw.githubusercontent.com/AtmoOmen/DalamudPlugins/main/pluginmaster.json` | 12 | DailyRoutines、GatherBuddyReborn、Raphael.Dalamud、UntarnishedHeart |
+| OLDBAI213 | `raw.githubusercontent.com/OLDBAI213/OLDBAI/Main-Branch/pluginmaster.json` | 5 | ICE |
+| NightmareXIV | `github.com/NightmareXIV/MyDalamudPlugins/raw/main/pluginmaster.json` | 16 | Lifestream |
+| OhKannaDuh | `raw.githubusercontent.com/OhKannaDuh/plugins/refs/heads/master/manifest.json` | 1 | BOCCHI |
+| FFXIV-CombatReborn | `raw.githubusercontent.com/FFXIV-CombatReborn/CombatRebornRepo/main/pluginmaster.json` | 11 | **0** |
+
+三条读法：
+
+- `puni.sh` 那三条是**同一台服务器**（`love.puni.sh`）下的三个作者命名空间，不是三个独立站点。所以它挂的时候三个一起挂。
+- 只收录了「本机装过」的，所以 6 条里只取 4 条、12 条里只取 4 条。没取的那些不是不能用，是没装过，按需在 `repos.txt` 加源后单独装更合适。
+- **CombatReborn 那条贡献 0**。它旗下的主力 WrathCombo 在 `ment.json` 名下（见 `exclude.txt`），BossModReborn 则和你的 BossMod 冲突。留着是为了以后可能装它家别的插件，删掉也不影响产物。
+- 表里 4 个 `raw.githubusercontent.com` 的地址，本机直连是断的（443 被 reset），`build.py` 会先试一次 15 秒、失败立刻切 `gh.atmoomen.top` 镜像。CI 上直连正常，走的是同一条路径。
+
+
 ## 用法
 
 1. 复制仓库里 `pluginmaster.json` 的 raw 地址：
@@ -88,6 +111,39 @@ python build.py
 2. 确认它的来源源在 `repos.txt` 里（不在就加一行）
 3. 删掉 `pluginmaster.json`，跑 `python build.py`
 4. 看 `report.txt` 没有「上游没找到」，提交
+
+## 日常维护
+
+**常态下不用管。** Actions 每 6 小时自己跟上游，唯一会失败的情形是某个源临时挂掉，下一轮会自愈。
+
+改动只碰三个文件，各管一件事：
+
+| 想做的事 | 改哪个 | 做完还要做什么 |
+|---|---|---|
+| 不再收录某个插件 | `exclude.txt` 加一行 | 手动从 `pluginmaster.json` 删掉那一条，或删掉整个 json 让本地模式重生成 |
+| 加一个新源 / 删一个旧源 | `repos.txt` | push 后会因 `paths` 触发 Actions 自动重跑 |
+| 新插件要进清单 | 游戏里先装好 | 删掉 `pluginmaster.json` → 本地跑 `python build.py` → 提交 |
+
+为什么「加插件」要删 json 再跑：`build.py` 见到已有 `pluginmaster.json` 就进刷新模式，只会更新现有 13 个的版本号，不会去发现新插件。删掉它才会重新扫本机 `installedPlugins`。
+
+## 故障排查
+
+| 现象 | 原因 | 处理 |
+|---|---|---|
+| Actions 日志里某个源 `[FAIL]` | `puni.sh` / `love.puni.sh` 偶发超时 | 重跑一次即可；连续几轮都失败再看该源官网 |
+| Actions 成功但 Dalamud 不提示更新 | 上游换了版本号路径，或同一 `InternalName` 在多个源里重复 | 看 `report.txt` 的版本号；确认只剩四个源 |
+| 装插件时报 404 | 上游删库或改名 | 改 `repos.txt` 对应那行 |
+| 本地 `python build.py` 抓不动 GitHub | 本机 `github.com:443` 被阻断 | 脚本自带镜像兜底；不行就临时开代理，或直接靠 Actions 生成后再 `git pull` |
+
+## 换机器 / 灾难恢复
+
+```bash
+git clone https://github.com/Ailurophile-ctrl/dalamud-plugins-cn.git
+```
+
+仓库里只有 6 个小文件（< 100 KB），DLL 全在上游，所以不用备份二进制。真要担心上游删库，得另做镜像型仓库，那是另一套方案。
+
+**不要把 token 写进仓库。** Actions 用的是 GitHub 自动注入的 `GITHUB_TOKEN`（`permissions: contents: write`），不需要任何 PAT。PAT 只在你自己本机推送时用。
 
 ## 已知取舍
 

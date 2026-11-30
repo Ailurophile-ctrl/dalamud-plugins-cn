@@ -43,13 +43,28 @@ def _get(url, timeout):
 
 
 def fetch(url, timeout=60, tries=3):
+    """
+    github 系地址：直连只试一次、超时压到 15s（国内 443 常年被 reset，
+    等 3×60s 毫无意义），失败立刻转镜像；非 github（puni.sh 等）保持多次重试。
+    """
     last = None
-    for m in [None] + (MIRRORS if "github" in url else []):
-        for _ in range(tries):
-            try:
-                return _get((m or "") + url, timeout)
-            except Exception as e:
-                last = e
+    if "github" in url:
+        try:
+            return _get(url, 15)
+        except Exception as e:
+            last = e
+        for m in MIRRORS:
+            for _ in range(2):
+                try:
+                    return _get(m + url, timeout)
+                except Exception as e:
+                    last = e
+        raise last
+    for _ in range(tries):
+        try:
+            return _get(url, timeout)
+        except Exception as e:
+            last = e
     raise last
 
 
