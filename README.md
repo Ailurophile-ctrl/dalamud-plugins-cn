@@ -41,13 +41,11 @@
 
 仓库必须是 **public**——Dalamud 拉 raw 地址不带凭证，私有库会 404。
 
+先在 GitHub 建一个空仓库 `dalamud-plugins-cn`（**不要**勾 README / .gitignore / license，否则首推会冲突），然后：
+
 ```bash
 cd my-plugins
-git init -b main
-git add .
-git commit -m "feat: Dalamud 聚合源（转发型，13 条）"
-git remote add origin https://github.com/Ailurophile-ctrl/dalamud-plugins-cn.git
-git push -u origin main
+git push -u origin main     # origin 已指向 github.com/Ailurophile-ctrl/dalamud-plugins-cn.git
 ```
 
 推上去之后 Actions 会自动跑第一次；也可以进 Actions → refresh pluginmaster → Run workflow 手动触一次。
