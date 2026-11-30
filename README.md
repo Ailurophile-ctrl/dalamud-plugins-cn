@@ -4,20 +4,6 @@
 
 **它不是镜像仓库。** `DownloadLink` 全部指向上游原始发布地址，本仓库只托管 JSON，不复制任何 DLL。
 
-## 收哪些、不收哪些
-
-收录 **13 条**，全部是「单个散落在小源里」的插件。
-
-**故意不收的三类**（见 `exclude.txt`）：
-
-| 类别 | 插件 | 原因 |
-|---|---|---|
-| 官方仓库 | SimpleTweaksPlugin、FPSPlugin、CharacterPanelRefined、DeepDungeonDex | 官方源本来就有，重复条目会和官方源打架 |
-| `love.puni.sh/ment.json` 名下 | Artisan、AutoHook、AutoRetainer、Palantir、Saucy、Splatoon、WrathCombo、YesAlready | 那是 PunishXIV 大合集，单独订阅即可；重复收录会让版本判断失真 |
-| `plogon.meowrs.com/cn`（刺猬库） | Glamourer、Penumbra、SimpleHeels | 汉化版有自己家，单独订阅；转发它的 `meowrs.com` 代理链接反而更脆 |
-
-**所以最终要保留四个源**：官方 + `love.puni.sh/ment.json` + `plogon.meowrs.com/cn` + 本仓库。
-
 ## 上游源与分工
 
 被整合的 8 个源，谁负责哪几个插件（`拉到` 是该源返回的总条数，`收录` 是真正进了 `pluginmaster.json` 的）：
@@ -33,13 +19,12 @@
 | OhKannaDuh | `raw.githubusercontent.com/OhKannaDuh/plugins/refs/heads/master/manifest.json` | 1 | BOCCHI |
 | FFXIV-CombatReborn | `raw.githubusercontent.com/FFXIV-CombatReborn/CombatRebornRepo/main/pluginmaster.json` | 11 | **0** |
 
-三条读法：
+几点读法：
 
 - `puni.sh` 那三条是**同一台服务器**（`love.puni.sh`）下的三个作者命名空间，不是三个独立站点。所以它挂的时候三个一起挂。
 - 只收录了「本机装过」的，所以 6 条里只取 4 条、12 条里只取 4 条。没取的那些不是不能用，是没装过，按需在 `repos.txt` 加源后单独装更合适。
 - **CombatReborn 那条贡献 0**。它旗下的主力 WrathCombo 在 `ment.json` 名下（见 `exclude.txt`），BossModReborn 则和你的 BossMod 冲突。留着是为了以后可能装它家别的插件，删掉也不影响产物。
 - 表里 4 个 `raw.githubusercontent.com` 的地址，本机直连是断的（443 被 reset），`build.py` 会先试一次 15 秒、失败立刻切 `gh.atmoomen.top` 镜像。CI 上直连正常，走的是同一条路径。
-
 
 ## 用法
 
