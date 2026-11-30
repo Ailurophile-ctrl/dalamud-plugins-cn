@@ -121,7 +121,12 @@ def as_list(data):
 
 
 def normalize(item):
-    """把上游偶尔写成字符串的数字字段统一成 int，避免 Dalamud 反序列化失败。"""
+    """
+    1) 把上游偶尔写成字符串的数字字段统一成 int，避免 Dalamud 反序列化失败。
+    2) 丢掉 DownloadCount：这个值每几分钟就变，会让 6 小时一次的 Actions
+       每次都"看起来有变化"并提交一堆纯噪音提交。版本号/下载地址才是真变化。
+    """
+    item.pop("DownloadCount", None)
     for key in ("DalamudApiLevel", "TestingDalamudApiLevel"):
         v = item.get(key)
         if isinstance(v, str):

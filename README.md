@@ -151,3 +151,4 @@ git clone https://github.com/Ailurophile-ctrl/dalamud-plugins-cn.git
 - **`vnavmesh` 两个流派**：awgil 原版（1.2.3.x）和 AtmoOmen 国服分支（0.9.5.x），`InternalName` 相同。本仓库锁的是 awgil 原版（`puni.sh/api/repository/veyn`）。
 - `ApplicableVersion` / `LoadRequiredState` / `LoadSync` / `LoadPriority` 这些字段是从上游整条复制的，别手工精简——它们决定加载顺序。
 - `DalamudApiLevel` 上游偶尔返回字符串 `"15"`，脚本会统一转 int，避免反序列化失败。
+- **`DownloadCount` 被主动丢弃**。这个数字每几分钟就变（每次有人装插件都 +1），留着会让 Actions 每 6 小时提交一次纯噪音改动。代价是插件安装器里看不到下载量排序，对本仓库用途没有影响。同理，判断「有没有真更新」只看 `AssemblyVersion` 和 `DownloadLinkUpdate`。
