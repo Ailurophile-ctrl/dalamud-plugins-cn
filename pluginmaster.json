@@ -57,10 +57,10 @@
       "OCH"
     ],
     "DalamudApiLevel": 15,
-    "AssemblyVersion": "4.4.0.1",
+    "AssemblyVersion": "4.4.0.2",
     "DownloadLinkInstall": "https://github.com/OhKannaDuh/BOCCHI/releases/latest/download/latest.zip",
     "DownloadLinkUpdate": "https://github.com/OhKannaDuh/BOCCHI/releases/latest/download/latest.zip",
-    "LastUpdated": 1796034666562
+    "LastUpdated": 1796046678796
   },
   {
     "Author": "veyn, xan_0",
@@ -187,13 +187,13 @@
     ],
     "InternalName": "MappingTheRealm",
     "RepoUrl": "https://github.com/Knightmore/MappingTheRealm",
-    "LastUpdate": 1796044432,
-    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/189/MappingTheRealm/versions/1.0.0.16/install/latest.zip",
-    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/189/MappingTheRealm/versions/1.0.0.16/update/latest.zip",
-    "AssemblyVersion": "1.0.0.16",
+    "LastUpdate": 1796046970,
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/189/MappingTheRealm/versions/1.0.0.17/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/189/MappingTheRealm/versions/1.0.0.17/update/latest.zip",
+    "AssemblyVersion": "1.0.0.17",
     "ApplicableVersion": "any",
     "DalamudApiLevel": 15,
-    "Changelog": "- Fixed routes into some quest areas.\n- Improved diving, landing, and teleporting.\n- Added route diagnostics to help investigate bug reports.",
+    "Changelog": "- Improved routing through quest areas.\n- Improved transitions from flight to ground movement.\n- Improved rerouting when an entrance is unavailable.",
     "IconUrl": "https://puni.sh/api/plugins/icon/189"
   },
   {

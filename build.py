@@ -191,6 +191,13 @@ def main():
         print(f"刷新模式：按仓库现有 {len(targets)} 条重新抓最新版")
     print(f"源 {len(repos)} 个")
 
+    if not targets:
+        print("目标 0 个：没有 pluginmaster.json，本机也没有已装第三方插件。", file=sys.stderr)
+        print("  这个 json 同时是「目标清单」，重建时必须先恢复一份，"
+              "或在装了插件的机器上跑本地模式。", file=sys.stderr)
+        print("  拒绝写出空清单。", file=sys.stderr)
+        return 2
+
     pool = {}      # InternalName -> [条目...]
     errors = []
     for url in repos:
@@ -225,6 +232,14 @@ def main():
         item = normalize({k: v for k, v in best.items() if not k.startswith("_")})
         out.append(item)
         picked_from[internal] = (best["_src"], best.get("AssemblyVersion"))
+
+    # 一条都没抓到就绝不落盘：否则上游集体抽风时会把现有清单覆盖成 []，
+    # 下一次运行又会因为「json 为空」退回本地模式，从此再也好不了。
+    if not out:
+        print("抓取结果 0 条，拒绝写入 pluginmaster.json（保留原文件）。", file=sys.stderr)
+        for line in errors:
+            print(f"  {line}", file=sys.stderr)
+        return 1
 
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 

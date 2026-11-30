@@ -88,6 +88,8 @@ python build.py
 - 仓库里已有 `pluginmaster.json` → **刷新模式**：按现有 `InternalName` 抓上游最新版（CI 用这个）
 - 删掉 `pluginmaster.json` 再跑 → **本地模式**：读本机 `installedPlugins`，按 `InstalledFromUrl` 排除官方，优先匹配本机版本
 
+本机一个第三方插件都没有时（比如换新机器），本地模式没有任何目标，脚本会以退出码 2 退出、不写文件——`pluginmaster.json` 同时承担「目标清单」的职责，不是纯产物。
+
 结果看 `report.txt`：收录了什么、缺了什么、哪个源抓失败、按 `exclude.txt` 跳过了什么。
 
 ## 加新插件
@@ -119,6 +121,8 @@ python build.py
 | Actions 成功但 Dalamud 不提示更新 | 上游换了版本号路径，或同一 `InternalName` 在多个源里重复 | 看 `report.txt` 的版本号；确认只剩四个源 |
 | 装插件时报 404 | 上游删库或改名 | 改 `repos.txt` 对应那行 |
 | 本地 `python build.py` 抓不动 GitHub | 本机 `github.com:443` 被阻断 | 脚本自带镜像兜底；不行就临时开代理，或直接靠 Actions 生成后再 `git pull` |
+| `目标 0 个` 并退出码 2 | 没有 `pluginmaster.json`，本机也没装第三方插件 | json 同时是目标清单，先恢复一份；脚本拒绝写空清单 |
+| `抓取结果 0 条` 并退出码 1 | 8 个源集体失败（断网 / 全被墙） | 原 json 未被改写，直接重跑；连续失败再排查代理 |
 
 ## 换机器 / 灾难恢复
 
