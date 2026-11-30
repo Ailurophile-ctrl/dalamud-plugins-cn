@@ -1,0 +1,29 @@
+# 永不收进聚合源的 InternalName，一行一个。
+#
+# 判断依据不是「哪个源里有」，而是「本机这份是从哪装的」：
+# 同一个插件常在多个源重复发布，谁先谁后会让版本比较失真。
+# 所以这里排除的是「已经有更正式的家」的插件。
+
+# —— 官方仓库（SimpleTweaks / FPS / CharacterPanelRefined / DeepDungeonDex）
+# 官方源天然可用，重复收录没有意义，只会让用户看到两个同来源条目。
+SimpleTweaksPlugin
+FPSPlugin
+CharacterPanelRefined
+DeepDungeonDex
+
+# —— love.puni.sh/ment.json 名下（这个合集会单独订阅，不重复收）
+Artisan
+AutoHook
+AutoRetainer
+Palantir
+Saucy
+Splatoon
+WrathCombo
+YesAlready
+
+# —— 刺猬库 plogon.meowrs.com/cn 名下（汉化版，单独订阅）
+# 下载地址是 meowrs.com 代理形式，指到 MeowZWR 汉化分支；
+# 换机器时装回来仍是汉化版，比转发一条带代理的链接更稳。
+Glamourer
+Penumbra
+SimpleHeels

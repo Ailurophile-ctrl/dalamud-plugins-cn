@@ -1,0 +1,33 @@
+生成 13 条（模式: ci）/ 目标 13 个
+
+=== 已收录
+AutoDuty                   0.0.0.401  <-  https://puni.sh/api/repository/erdelf
+BOCCHI                     4.4.0.1  <-  https://raw.githubusercontent.com/OhKannaDuh/plugins/refs/heads/master/manifest.json
+BossMod                    7.5.8.5  <-  https://puni.sh/api/repository/veyn
+DailyRoutines              2.2.9.0  <-  https://gh.atmoomen.top/raw.githubusercontent.com/AtmoOmen/DalamudPlugins/main/pluginmaster.json
+GatherBuddyReborn          7.5.8.401  <-  https://gh.atmoomen.top/raw.githubusercontent.com/AtmoOmen/DalamudPlugins/main/pluginmaster.json
+ICE                        0.0.78.7000  <-  https://raw.githubusercontent.com/OLDBAI213/OLDBAI/Main-Branch/pluginmaster.json
+Lifestream                 2.6.0.13  <-  https://github.com/NightmareXIV/MyDalamudPlugins/raw/main/pluginmaster.json
+MappingTheRealm            1.0.0.15  <-  https://puni.sh/api/repository/knightmore
+Raphael.Dalamud            1.0.2.0  <-  https://gh.atmoomen.top/raw.githubusercontent.com/AtmoOmen/DalamudPlugins/main/pluginmaster.json
+UntarnishedHeart           1.1.5.0  <-  https://gh.atmoomen.top/raw.githubusercontent.com/AtmoOmen/DalamudPlugins/main/pluginmaster.json
+vfallguy                   0.0.0.13  <-  https://puni.sh/api/repository/veyn
+visland                    0.0.0.153  <-  https://puni.sh/api/repository/veyn
+vnavmesh                   1.2.3.15  <-  https://puni.sh/api/repository/veyn
+
+=== 按 exclude.txt 跳过（官方源 / ment.json / 刺猬库名下，不重复收）
+Artisan
+AutoHook
+AutoRetainer
+CharacterPanelRefined
+DeepDungeonDex
+FPSPlugin
+Glamourer
+Palantir
+Penumbra
+Saucy
+SimpleHeels
+SimpleTweaksPlugin
+Splatoon
+WrathCombo
+YesAlready
