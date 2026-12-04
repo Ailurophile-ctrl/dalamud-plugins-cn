@@ -188,13 +188,13 @@
     ],
     "InternalName": "MappingTheRealm",
     "RepoUrl": "https://github.com/Knightmore/MappingTheRealm",
-    "LastUpdate": 1796234890,
-    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/189/MappingTheRealm/versions/1.0.0.19/install/latest.zip",
-    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/189/MappingTheRealm/versions/1.0.0.19/update/latest.zip",
-    "AssemblyVersion": "1.0.0.19",
+    "LastUpdate": 1796399807,
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/189/MappingTheRealm/versions/1.0.0.20/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/189/MappingTheRealm/versions/1.0.0.20/update/latest.zip",
+    "AssemblyVersion": "1.0.0.20",
     "ApplicableVersion": "any",
     "DalamudApiLevel": 15,
-    "Changelog": "- Fixed ground lookup and arrival for small target areas.\n- Improved landing, diving, teleport retries, and aethernet approaches.\n- Added Firmament aethernet and direct entry from the Foundation crystal.\n- Fixed Mist gate travel and routes through unavailable warps.\n- Fixed a threading error when finding the nearest event object.\n- Failed moves now identify zone exits in the log.",
+    "Changelog": "- Added an optional time-savings threshold for paid travel and support for automatic Aetheryte Ticket use in fare estimates.\n- Added travel to your Island Sanctuary and fixed several quest entrances, inn doors, and housing ferries.\n- Improved exit approaches, walking and flight selection, and recovery after overlapping teleports.\n- Added opt-in partial paths for IPC callers.",
     "IconUrl": "https://puni.sh/api/plugins/icon/189"
   },
   {
