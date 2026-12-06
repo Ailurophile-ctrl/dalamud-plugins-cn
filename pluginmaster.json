@@ -187,13 +187,13 @@
     ],
     "InternalName": "MappingTheRealm",
     "RepoUrl": "https://github.com/Knightmore/MappingTheRealm",
-    "LastUpdate": 1796470283,
-    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/189/MappingTheRealm/versions/1.0.0.21/install/latest.zip",
-    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/189/MappingTheRealm/versions/1.0.0.21/update/latest.zip",
-    "AssemblyVersion": "1.0.0.21",
+    "LastUpdate": 1796565864,
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/189/MappingTheRealm/versions/1.0.0.22/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/189/MappingTheRealm/versions/1.0.0.22/update/latest.zip",
+    "AssemblyVersion": "1.0.0.22",
     "ApplicableVersion": "any",
     "DalamudApiLevel": 15,
-    "Changelog": "- Improved interaction approaches.\n- Fixed some aethernet and quest routes.",
+    "Changelog": "- Improved aethernet route selection.\n- Added a minimum path distance setting for nearby teleports.\n- Added a retry when a teleport fails to start.",
     "IconUrl": "https://puni.sh/api/plugins/icon/189"
   },
   {
