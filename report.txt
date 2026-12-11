@@ -10,7 +10,7 @@ ICE                        0.0.78.7000  <-  https://raw.githubusercontent.com/OL
 Lifestream                 2.6.1.6  <-  https://github.com/NightmareXIV/MyDalamudPlugins/raw/main/pluginmaster.json
 MappingTheRealm            1.0.0.23  <-  https://puni.sh/api/repository/knightmore
 Raphael.Dalamud            1.0.2.0  <-  https://raw.githubusercontent.com/AtmoOmen/DalamudPlugins/main/pluginmaster.json
-UntarnishedHeart           1.1.7.0  <-  https://raw.githubusercontent.com/AtmoOmen/DalamudPlugins/main/pluginmaster.json
+UntarnishedHeart           1.1.8.0  <-  https://raw.githubusercontent.com/AtmoOmen/DalamudPlugins/main/pluginmaster.json
 vfallguy                   0.0.0.13  <-  https://puni.sh/api/repository/veyn
 visland                    0.0.0.153  <-  https://puni.sh/api/repository/veyn
 vnavmesh                   1.2.3.15  <-  https://puni.sh/api/repository/veyn
