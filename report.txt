@@ -1,7 +1,7 @@
 生成 10 条（模式: ci）/ 目标 10 个
 
 === 已收录
-AutoDuty                   0.0.0.405  <-  https://puni.sh/api/repository/erdelf
+AutoDuty                   0.0.0.407  <-  https://puni.sh/api/repository/erdelf
 BOCCHI                     4.5.0.1  <-  https://raw.githubusercontent.com/OhKannaDuh/plugins/refs/heads/master/manifest.json
 BossMod                    7.5.8.28  <-  https://puni.sh/api/repository/veyn
 GatherBuddyReborn          7.5.8.25  <-  https://raw.githubusercontent.com/FFXIV-CombatReborn/CombatRebornRepo/main/pluginmaster.json
