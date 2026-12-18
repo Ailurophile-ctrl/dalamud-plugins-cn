@@ -57,10 +57,10 @@
       "OCH"
     ],
     "DalamudApiLevel": 15,
-    "AssemblyVersion": "4.5.0.1",
+    "AssemblyVersion": "5.0.0.0",
     "DownloadLinkInstall": "https://github.com/OhKannaDuh/BOCCHI/releases/latest/download/latest.zip",
     "DownloadLinkUpdate": "https://github.com/OhKannaDuh/BOCCHI/releases/latest/download/latest.zip",
-    "LastUpdated": 1797108887732
+    "LastUpdated": 1797632713748
   },
   {
     "Author": "veyn, xan_0",
@@ -70,10 +70,10 @@
     "Tags": [],
     "InternalName": "BossMod",
     "RepoUrl": "https://github.com/awgil/ffxiv_bossmod",
-    "LastUpdate": 1797543776,
-    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/30/BossMod/versions/7.5.8.28/install/latest.zip",
-    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/30/BossMod/versions/7.5.8.28/update/latest.zip",
-    "AssemblyVersion": "7.5.8.28",
+    "LastUpdate": 1797618925,
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/30/BossMod/versions/7.5.8.29/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/30/BossMod/versions/7.5.8.29/update/latest.zip",
+    "AssemblyVersion": "7.5.8.29",
     "ApplicableVersion": "any",
     "DalamudApiLevel": 15,
     "Changelog": "",
